@@ -237,7 +237,7 @@ int main(int argc, char *argv[]) {
                 state_filter = optarg;
                 break;
             case 'p':
-                if (!is_digits(optarg)) {
+                if (!is_digits(optarg) || atoi(optarg) <= 0 || atoi(optarg) > 4194304) {
                     fprintf(stderr, "Invalid PID: %s\n", optarg);
                     return 2;
                 }
