@@ -205,7 +205,7 @@ int print_table(const Process *procs, size_t cnt, const char *state_filter, int 
         fprintf(stderr, "Process with PID %d not found\n", pid_filter);
         return 3;
     }
-    printf("%5s %5s %c %8s %-15s %s\n", "PID", "PPID", 'S', "RSS(KiB)", "NAME", "CMD");
+    printf("%7s %7s %-2s %12s %-24s %s\n", "PID", "PPID", "S", "RSS(KiB)", "NAME", "CMD");
     for (size_t i = 0; i < cnt; i++) {
         if (pid_filter != -1 && procs[i].pid != pid_filter) {
             continue;
@@ -213,7 +213,7 @@ int print_table(const Process *procs, size_t cnt, const char *state_filter, int 
         if (state_filter && strchr(state_filter, procs[i].state) == NULL) {
             continue;
         }
-        printf("%5d %5d %c %8ld %-15s %s\n",
+        printf("%7d %7d %-2c %12ld %-24.24s %s\n",
                procs[i].pid,
                procs[i].ppid,
                procs[i].state,
